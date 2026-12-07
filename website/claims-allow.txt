@@ -1,0 +1,4 @@
+# Structural numbers: the paper year in the citation.
+2024
+# License version in the credit line.
+4.0

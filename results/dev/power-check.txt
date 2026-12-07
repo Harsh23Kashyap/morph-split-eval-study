@@ -1,0 +1,3 @@
+random cell err mean 0.01 sd 0.0201 per-draw sd 0.0219
+adversarial cell err mean -0.0102 sd 0.0251 per-draw sd 0.0213
+paired sd assumed 0.0355 n draws for TOST margin 0.01 alpha .05 power .9: 109

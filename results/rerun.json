@@ -1,0 +1,52 @@
+{
+ "label": "clean rerun",
+ "environment": "existing locked environment (environment/uv.lock, environment/.venv), no new build; python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONNOUSERSITE=1, UV_NO_CACHE=1; fresh temporary CRF model directory",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 UV_NO_CACHE=1 ./environment/.venv/bin/python -B ./scripts/rerun_clean.py",
+  "python3 -B validate/compare_rerun.py"
+ ],
+ "output_dir": "results/rerun/",
+ "methods_rerun": [
+  "random",
+  "adversarial",
+  "holdout",
+  "random reference split (u_hat)",
+  "reweighted adversarial estimate",
+  "random-split raw eval control"
+ ],
+ "compared": [
+  "analysis.json#/mean_diff",
+  "analysis.json#/verdict",
+  "draws.json (every field, exact)"
+ ],
+ "excluded_fields": [
+  "timings (none recorded in draws.json)",
+  "progress.jsonl (not written by the rerun)"
+ ],
+ "tolerances": {
+  "analysis.json#/mean_diff": 0.001,
+  "analysis.json#/verdict": "exact"
+ },
+ "original": {
+  "mean_diff": -0.0042962807230404465,
+  "ci95": [
+   -0.011204356970272916,
+   0.002611795524192024
+  ],
+  "verdict": "supported"
+ },
+ "rerun": {
+  "mean_diff": -0.0042962807230404465,
+  "ci95": [
+   -0.011204356970272916,
+   0.002611795524192024
+  ],
+  "verdict": "supported"
+ },
+ "mean_diff_abs_difference": 0.0,
+ "draw_fields_exact": "1021 of 1021",
+ "matched": true,
+ "bitwise_identical_draws": true,
+ "differences": [],
+ "n_differences": 0
+}

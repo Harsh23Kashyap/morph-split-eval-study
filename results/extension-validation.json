@@ -1,0 +1,185 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/draws.json": "b368011adda5a7f451cca61085dfda458cbc8957f1d9b41199c65dc2d14e8c82",
+  "results/extension/progress.jsonl": "93812955344a2d3f080a3ae816bd24c352cc6f893481e5eae5eecd5fa73bd62e",
+  "results/extension/analysis.json": "7f5b82720121d4316b08c3d1c2153f5fbd1cbc86649d2bd668feee5a40f6f5e6",
+  "results/extension/secondary.json": "9a44c98cea150dc01eeec1761bcf968094e7a4a5b89481f4e204e1fbbac6f76a",
+  "PROTOCOL.md": "8e4b7585d939a74edca7ed12f9fe59c3779153c0162cc5c345cd876bd08b6a0b"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "n_items is 7720",
+   "ok": true,
+   "detail": "7720"
+  },
+  {
+   "name": "draw seeds are exactly 100 to 129 in order",
+   "ok": true,
+   "detail": "30 draws"
+  },
+  {
+   "name": "progress.jsonl equals draws.json record by record",
+   "ok": true,
+   "detail": "30 progress lines vs 30 draws"
+  },
+  {
+   "name": "every draw has all three strategies",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "new test size is 20 percent (1544) in every draw",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "eval and reference unseen rates are integer counts over one eval size",
+   "ok": true,
+   "detail": "eval size 618"
+  },
+  {
+   "name": "new-test unseen rates are integer counts over 1544",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "all F1 values in [0, 1]",
+   "ok": true,
+   "detail": "330 values"
+  },
+  {
+   "name": "raw_abs_error equals |eval_f1 - new_test_f1|",
+   "ok": true,
+   "detail": "mismatched draws []"
+  },
+  {
+   "name": "reweighted estimate equals (1 - u) seen F1 + u unseen F1",
+   "ok": true,
+   "detail": "mismatched []"
+  },
+  {
+   "name": "holdout eval sets are 100 percent unseen with no reweighted estimate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "adversarial split TV exceeds random split TV in every draw (label identity)",
+   "ok": true,
+   "detail": "30 of 30"
+  },
+  {
+   "name": "recomputed primary endpoint matches analysis.json",
+   "ok": true,
+   "detail": "mean D -0.004296, CI [-0.011204, 0.002612], n 30, dropped 0, verdict supported"
+  },
+  {
+   "name": "mechanism check matches analysis.json",
+   "ok": true,
+   "detail": "mean 0.074571"
+  },
+  {
+   "name": "secondary raw errors match analysis.json and secondary.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "secondary means (eval F1, new-test F1, unseen rates) match secondary.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "secondary.json reports 30 draws",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "PROTOCOL.md sha256 matches results/freeze.json",
+   "ok": true,
+   "detail": "8e4b7585d939a74edca7ed12f9fe59c3779153c0162cc5c345cd876bd08b6a0b"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap draws 100 and 101",
+   "rejected": true,
+   "failed_checks": [
+    "draw seeds are exactly 100 to 129 in order",
+    "progress.jsonl equals draws.json record by record"
+   ]
+  },
+  {
+   "name": "score change: adversarial seen F1 of draw 105 plus 0.01",
+   "rejected": true,
+   "failed_checks": [
+    "progress.jsonl equals draws.json record by record",
+    "reweighted estimate equals (1 - u) seen F1 + u unseen F1",
+    "recomputed primary endpoint matches analysis.json"
+   ]
+  },
+  {
+   "name": "score change: random eval F1 of draw 107 minus 0.005",
+   "rejected": true,
+   "failed_checks": [
+    "progress.jsonl equals draws.json record by record",
+    "raw_abs_error equals |eval_f1 - new_test_f1|",
+    "recomputed primary endpoint matches analysis.json",
+    "secondary raw errors match analysis.json and secondary.json",
+    "secondary means (eval F1, new-test F1, unseen rates) match secondary.json"
+   ]
+  },
+  {
+   "name": "membership change: draw 129 replaced by a copy of draw 128",
+   "rejected": true,
+   "failed_checks": [
+    "progress.jsonl equals draws.json record by record",
+    "recomputed primary endpoint matches analysis.json",
+    "mechanism check matches analysis.json",
+    "secondary raw errors match analysis.json and secondary.json",
+    "secondary means (eval F1, new-test F1, unseen rates) match secondary.json"
+   ]
+  },
+  {
+   "name": "membership change: draw 112 removed",
+   "rejected": true,
+   "failed_checks": [
+    "draw seeds are exactly 100 to 129 in order",
+    "progress.jsonl equals draws.json record by record",
+    "recomputed primary endpoint matches analysis.json",
+    "mechanism check matches analysis.json",
+    "secondary raw errors match analysis.json and secondary.json",
+    "secondary means (eval F1, new-test F1, unseen rates) match secondary.json"
+   ]
+  },
+  {
+   "name": "label flip: random and adversarial swapped in draw 103",
+   "rejected": true,
+   "failed_checks": [
+    "progress.jsonl equals draws.json record by record",
+    "adversarial split TV exceeds random split TV in every draw (label identity)",
+    "recomputed primary endpoint matches analysis.json",
+    "mechanism check matches analysis.json",
+    "secondary raw errors match analysis.json and secondary.json",
+    "secondary means (eval F1, new-test F1, unseen rates) match secondary.json"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": -0.0042962807230404465,
+  "sd": 0.018502245425793932,
+  "ci95": [
+   -0.011204356970272916,
+   0.002611795524192024
+  ],
+  "n": 30,
+  "n_dropped": 0,
+  "verdict": "supported",
+  "mechanism_mean": 0.0745712253578595,
+  "secondary_raw_abs_error": {
+   "random": 0.02251832635102794,
+   "adversarial": 0.018790519374354556,
+   "holdout": 0.12566650803741838
+  }
+ }
+}

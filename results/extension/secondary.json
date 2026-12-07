@@ -1,0 +1,34 @@
+{
+ "n_draws": 30,
+ "source": "results/extension/draws.json",
+ "random": {
+  "eval_f1": 0.9366503999128917,
+  "new_test_f1": 0.916636211738231,
+  "eval_unseen_rate": 0.2867313915857605,
+  "new_test_unseen_rate": 0.43486614853195166,
+  "raw_abs_error": 0.02251832635102794,
+  "reweighted_abs_error": 0.019384959994268713,
+  "n_reweighted": 30
+ },
+ "adversarial": {
+  "eval_f1": 0.9127441992453064,
+  "new_test_f1": 0.9150942795247691,
+  "eval_unseen_rate": 0.5286947141316073,
+  "new_test_unseen_rate": 0.45412348877374786,
+  "raw_abs_error": 0.018790519374354556,
+  "reweighted_abs_error": 0.018222045627987495,
+  "n_reweighted": 30
+ },
+ "holdout": {
+  "eval_f1": 0.7834381183509971,
+  "new_test_f1": 0.9073756718860149,
+  "eval_unseen_rate": 1.0,
+  "new_test_unseen_rate": 0.47389896373056994,
+  "raw_abs_error": 0.12566650803741838,
+  "reweighted_abs_error": null,
+  "n_reweighted": 0
+ },
+ "n_draws_adv_reweighted_worse_than_random_raw": 11,
+ "n_draws_adv_raw_below_new_test": 17,
+ "n_draws_random_raw_above_new_test": 26
+}

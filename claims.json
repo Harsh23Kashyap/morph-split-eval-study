@@ -1,0 +1,175 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Over 30 of 30 sealed draws, the morpheme-coverage reweighted adversarial eval estimate had a mean absolute error of 0.0182 against new-test F1, and the random-split control had 0.0225.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/n",
+    "results/extension/secondary.json#/adversarial/reweighted_abs_error",
+    "results/extension/secondary.json#/random/raw_abs_error"
+   ],
+   "display_values": [
+    "30",
+    "0.0182",
+    "0.0225"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The paired difference averaged -0.0043 with a 95 percent interval of [-0.0112, 0.0026], below the preregistered 0.02 margin, so non-inferiority is supported.",
+   "label": "locally frozen",
+   "evidence": [
+    "results/extension/analysis.json#/mean_diff",
+    "results/extension/analysis.json#/ci95",
+    "results/extension/analysis.json#/verdict",
+    "results/freeze.json"
+   ],
+   "display_values": [
+    "-0.0043",
+    "95",
+    "-0.0112",
+    "0.0026",
+    "0.02"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Adversarial eval sets held more words with an unseen morpheme than new-test sets, 0.529 vs 0.454, a mean gap of 0.075.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/mechanism_mean",
+    "results/extension/secondary.json#/adversarial/eval_unseen_rate",
+    "results/extension/secondary.json#/adversarial/new_test_unseen_rate"
+   ],
+   "display_values": [
+    "0.529",
+    "0.454",
+    "0.075"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The raw adversarial eval error was already 0.0188 before reweighting, so the verdict does not show the reweighting is what makes the estimate good.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/secondary_raw_abs_error/adversarial"
+   ],
+   "display_values": [
+    "0.0188"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Adversarial eval F1 fell below new-test F1 in 17 of 30 draws, and random eval F1 sat above it in 26 of 30.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/secondary.json#/n_draws_adv_raw_below_new_test",
+    "results/extension/secondary.json#/n_draws_random_raw_above_new_test"
+   ],
+   "display_values": [
+    "17",
+    "26",
+    "30"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The reweighted estimate was worse than the control in 11 of 30 draws.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/secondary.json#/n_draws_adv_reweighted_worse_than_random_raw"
+   ],
+   "display_values": [
+    "11",
+    "30"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "An independent validator passed 18 of 18 checks and rejected 6 of 6 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/passed",
+    "results/extension-validation.json#/checks"
+   ],
+   "display_values": [
+    "18",
+    "6"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A clean rerun matched exactly: mean difference change 0, 1021 of 1021 draw fields identical.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/mean_diff_abs_difference",
+    "results/rerun.json#/draw_fields_exact"
+   ],
+   "display_values": [
+    "0",
+    "1021"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "The paper reports CRF new-test F1 of 0.65 after random splits and 0.59 after adversarial splits; our Indonesian run gave 0.9166 vs 0.9151 over 30 draws, so the ordering did not reproduce in our setup.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "results/extension/secondary.json#/random/new_test_f1",
+    "results/extension/secondary.json#/adversarial/new_test_f1"
+   ],
+   "display_values": [
+    "0.65",
+    "0.59",
+    "0.9166",
+    "0.9151",
+    "30"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "On the development slice, adversarial splits lowered eval F1 to 0.9174 from 0.9372, the same direction as the paper's 0.67 vs 0.80.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "results/dev/dev-cells.json"
+   ],
+   "display_values": [
+    "0.9174",
+    "0.9372",
+    "0.67",
+    "0.80"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Our data are 7,720 Indonesian types, 2.2 times the paper's 3,500, at one new-test size of 20 percent.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-validation.json#/checks",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "7,720",
+    "2.2",
+    "3,500",
+    "20"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "Holdout eval sets were 100 percent unseen-morpheme words, with raw eval error 0.1257.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/secondary.json#/holdout/eval_unseen_rate",
+    "results/extension/secondary.json#/holdout/raw_abs_error"
+   ],
+   "display_values": [
+    "100",
+    "0.1257"
+   ]
+  }
+ ]
+}

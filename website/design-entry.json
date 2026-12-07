@@ -1,0 +1,9 @@
+{
+ "slug": "morph-split-eval-study",
+ "institution": "University of Florida",
+ "area": "computational linguistics: data partitioning for morphological segmentation evaluation",
+ "accent": "#2c35b3",
+ "type_pairing": "Bodoni 72 headings / Seravek text and controls / Menlo seeds and figures (system stacks)",
+ "archetype": "galley proof split: question, the paper's result, our finding and the random-split control beside one saved draw's slip of three eval estimates against new-test F1, then the paper half beside our half under setting-named headings, then a draw bench with 30-draw list, evidence slip, compare picker, step-through and export around one strip chart of paired differences against the 0.02 margin, then closed disclosures",
+ "signature": "blue-pencil break mark: a thin vertical stroke with a short foot for each draw in the strip chart and beside the selected draw"
+}

@@ -1,0 +1,85 @@
+{
+ "paper": {
+  "title": "The Effect of Data Partitioning Strategy on Model Generalizability: A Case Study of Morphological Segmentation",
+  "version": "NAACL 2024 long, ACL Anthology 2024.naacl-long.157",
+  "url": "https://aclanthology.org/2024.naacl-long.157.pdf",
+  "pdf_sha256": "f11d82b801a23c3f4e1497d48164c80cefc61e52adbfeec7732b8b6ec7f64dbb"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 Related work (Table 1)",
+  "3 Experiments (3.1 to 3.4, Table 2, Figure 1)",
+  "4 Analysis (4.1 to 4.4, Tables 3 to 6, Figure 2)",
+  "5 Conclusions",
+  "Limitations",
+  "Ethics Statement",
+  "Appendix A",
+  "Appendix B Table 7"
+ ],
+ "pages_total": 14,
+ "pages_read": 11,
+ "pages_skimmed": 3,
+ "pages_read_list": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  11,
+  12
+ ],
+ "pages_skimmed_list": [
+  10,
+  13,
+  14
+ ],
+ "figures_total": 2,
+ "figures_inspected": [
+  "Figure 1 (p4, text)",
+  "Figure 2 (p7, rendered image)"
+ ],
+ "tables_inspected": [
+  "Table 2",
+  "Table 3",
+  "Table 4",
+  "Table 5",
+  "Table 6",
+  "Table 7"
+ ],
+ "code": {
+  "repo": "none released by the paper; python-crfsuite https://github.com/scrapinghub/python-crfsuite",
+  "commit": "",
+  "license": "MIT (python-crfsuite)",
+  "files_read": []
+ },
+ "excluded": [
+  {
+   "path": "fairseq seq2seq models (LSTM, TRANSFORMER, TRANSFORMER_TINY)",
+   "reason": "GPU hours per language (Appendix A: 6h30m to 1.5 days); out of CPU scope"
+  },
+  {
+   "path": "German data",
+   "reason": "CELEX-derived, licensed database"
+  },
+  {
+   "path": "Hupa data",
+   "reason": "in-house, not public"
+  },
+  {
+   "path": "Table 8, Table 9 (pp13-14)",
+   "reason": "skimmed; adversarially derived per-language and regression controls, not the reproduced headline"
+  }
+ ],
+ "open_questions": [
+  "Which public file gives the paper's surface segmentation for English and Indonesian: the canonical-segmentation repo has canonical segments and 10133 unique Indonesian words versus 3500 in Table 2",
+  "Exact CRF n-gram window and crfsuite hyperparameters are not stated",
+  "How the Wasserstein adversarial split is searched (S\u00f8gaard et al. 2021 procedure assumed)",
+  "Whether the Mexican polysynthetic data (Kann et al. 2018) can be fetched while the UNAM host returns 503"
+ ]
+}

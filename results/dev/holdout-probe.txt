@@ -1,0 +1,1 @@
+797 {'random': {'train_n': 5558, 'eval_n': 618, 'split_tv': 0.4483, 'eval_f1': 0.9417, 'new_test_f1': 0.9256, 'new_test_unseen_rate': 0.432, 'seen_f1': 0.9454}, 'holdout': {'train_n': 5558, 'eval_n': 618, 'split_tv': 0.6375, 'eval_f1': 0.676, 'new_test_f1': 0.9214, 'new_test_unseen_rate': 0.4676, 'seen_f1': 0.9574}}

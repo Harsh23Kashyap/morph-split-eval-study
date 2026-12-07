@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["segsplit-bench"],
+  "steps": [
+    {"name": "select draw 105", "actions": [{"click": "[data-seed='105']"}], "expect": [{"text": ["#slip [data-role=seed]", "^105$"]}, {"count": ["#draw-list button[aria-pressed=true]", 1]}]},
+    {"name": "compare with draw 120", "actions": [{"select": ["#compare", "120"]}], "expect": [{"text": ["#slip-compare [data-role=seed]", "^120$"]}, {"text": ["#compare-line", "Seed 120"]}]},
+    {"name": "open methods", "actions": [{"click": "details:first-of-type summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["light", "dark"],
+  "minTabStops": 8
+}

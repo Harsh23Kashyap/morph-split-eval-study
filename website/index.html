@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Split strategy and the eval estimate: a CRF study on Indonesian segmentation</title>
+  <meta name="description" content="An independent CRF study of how random and adversarial data splits estimate F1 on new words in Indonesian morphological segmentation.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">An independent study of Liu and Dorr, NAACL 2024</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs its data file to draw the draws and the chart.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app">
+      <section class="lead" aria-labelledby="q">
+        <div class="lead-text">
+          <h1 id="q">Does a harder data split give a better estimate of how a segmenter does on new words?</h1>
+          <p class="paper-line">Liu and Dorr asked how the way a dataset is split changes what eval F1 says about words a model has never seen. Averaged over the languages in their paper, a CRF segmenter scored 0.65 F1 on new test words after random splits and 0.59 after adversarial splits.</p>
+          <h2 class="setting">Our extension: CRF on Indonesian, 30 sealed draws</h2>
+          <p class="finding">Adjusting the adversarial eval score for words with unseen morphemes missed new-test F1 by <span class="fig">0.0182</span> on average over <span class="fig">30</span> of <span class="fig">30</span> draws.</p>
+          <p class="control">Control: the raw eval F1 of a random split missed by <span class="fig">0.0225</span>. The paired difference was <span class="fig">-0.0043</span>, 95 percent interval [<span class="fig">-0.0112</span>, <span class="fig">0.0026</span>], inside the preset <span class="fig">0.02</span> margin.</p>
+          <p><a class="action" href="#bench">Open the draw bench</a></p>
+        </div>
+        <aside class="slip" aria-labelledby="saved-h">
+          <h2 id="saved-h" class="slip-h">Saved draw, first of the sealed run</h2>
+          <div id="saved-slip" class="needs-data"></div>
+        </aside>
+      </section>
+
+      <div class="halves">
+        <section aria-labelledby="paper-h">
+          <h2 id="paper-h">The paper: random and adversarial splits across languages</h2>
+          <p>The paper trains segmenters on one part of a word list and asks how well the eval score predicts the score on fresh words drawn later. It compares a random split with an adversarial split that pushes eval words away from training words, and it tests CRF and sequence-to-sequence models.</p>
+          <dl class="pair-list">
+            <dt>CRF new-test F1, random splits</dt><dd class="fig">0.65</dd>
+            <dt>CRF new-test F1, adversarial splits</dt><dd class="fig">0.59</dd>
+            <dt>CRF eval F1, random splits</dt><dd class="fig">0.80</dd>
+            <dt>CRF eval F1, adversarial splits</dt><dd class="fig">0.67</dd>
+          </dl>
+          <p class="note">Indonesian in the paper: <span class="fig">3,500</span> word types.</p>
+        </section>
+        <section aria-labelledby="ours-h">
+          <h2 id="ours-h">Our reproduction: CRF on 7,720 Indonesian types</h2>
+          <p>We reimplemented the CRF branch on <span class="fig">7,720</span> Indonesian types from a public canonical-segmentation release, <span class="fig">2.2</span> times the paper's <span class="fig">3,500</span>, with one new-test size of <span class="fig">20</span> percent and our own hill-climb adversarial search.</p>
+          <h3>Eval gap on the development slice</h3>
+          <p>Adversarial splits lowered eval F1 to <span class="fig">0.9174</span> from <span class="fig">0.9372</span>, the same direction as the paper's <span class="fig">0.67</span> vs <span class="fig">0.80</span>.</p>
+          <h3>New-test ordering over 30 draws</h3>
+          <p>New-test F1 was <span class="fig">0.9166</span> after random splits and <span class="fig">0.9151</span> after adversarial splits over <span class="fig">30</span> draws, so the paper's <span class="fig">0.65</span> vs <span class="fig">0.59</span> ordering did not appear here. We read this as a difference in setup: more types, one new-test size, our own split search and CRF settings the paper does not report.</p>
+        </section>
+      </div>
+
+      <section class="extension" aria-labelledby="ext-h">
+        <h2 id="ext-h">Our extension: does morpheme coverage explain the adversarial gap?</h2>
+        <p>Adversarial eval sets held more words with a morpheme unseen in training than new-test sets did, <span class="fig">0.529</span> vs <span class="fig">0.454</span>, a mean gap of <span class="fig">0.075</span>. We reweighted adversarial eval F1 to the new-test share of such words and compared its error with the random-split control, sealed before the run.</p>
+        <h3>Primary result, 30 sealed draws</h3>
+        <p>Mean error <span class="fig">0.0182</span> for the reweighted adversarial estimate against <span class="fig">0.0225</span> for the random control, so non-inferiority at the <span class="fig">0.02</span> margin is supported. The reweighted estimate was worse than the control in <span class="fig">11</span> of <span class="fig">30</span> draws.</p>
+        <h3>What the reweighting did not show</h3>
+        <p>The raw adversarial error was already <span class="fig">0.0188</span> before reweighting, so this run does not show the reweighting is what makes the estimate good. Adversarial eval F1 fell below new-test F1 in <span class="fig">17</span> of <span class="fig">30</span> draws; random eval F1 sat above it in <span class="fig">26</span> of <span class="fig">30</span>.</p>
+      </section>
+
+      <section id="bench" class="bench" aria-labelledby="bench-h" tabindex="-1">
+        <h2 id="bench-h">Draw bench: each of the 30 sealed draws</h2>
+        <p>Pick a draw to read its estimates against new-test F1, compare it with a second draw, and export its slip. The checker in the study's tools folder accepts the exported file.</p>
+        <div class="bench-grid needs-data">
+          <div class="draw-list-wrap">
+            <h3 id="list-h">Draws by seed</h3>
+            <div id="draw-list" class="draw-list" role="group" aria-labelledby="list-h"></div>
+          </div>
+          <div class="bench-main">
+            <figure class="chart-fig">
+              <figcaption id="chart-cap">Paired difference D per draw: reweighted adversarial error minus random control error. Left of zero, the reweighted estimate was closer to new-test F1. The bar is the 95 percent interval; the dashed line is the 0.02 margin.</figcaption>
+              <div class="scroll-region" role="region" aria-labelledby="chart-cap" tabindex="0"><div id="chart"></div></div>
+            </figure>
+            <div class="playrow">
+              <button id="play" type="button">Walk through the draws</button>
+              <button id="pause" type="button">Pause</button>
+              <p id="playstate" aria-live="polite">paused</p>
+            </div>
+            <div class="slips">
+              <div class="slip"><h3 class="slip-h">Selected draw</h3><div id="slip"></div></div>
+              <div class="slip compare">
+                <h3 class="slip-h"><label for="compare">Compare with draw</label></h3>
+                <select id="compare"></select>
+                <div id="slip-compare"></div>
+              </div>
+            </div>
+            <p id="compare-line" class="note" aria-live="polite"></p>
+            <p><button id="export" type="button" class="primary">Export this draw slip</button></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="disclosures" aria-labelledby="more-h">
+        <h2 id="more-h">Methods, limits and evidence</h2>
+        <details>
+          <summary>Methods</summary>
+          <p>CRF segmenter from python-crfsuite. Each draw sets aside <span class="fig">20</span> percent of the <span class="fig">7,720</span> types as new test words, then splits the rest randomly and adversarially. The control is the raw eval F1 of the random split. The reweighted estimate combines adversarial eval F1 on words with and without an unseen morpheme in the proportions found in the new test set. The protocol, margin and draw count were sealed before the run.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <p>One language, one new-test size, one CRF configuration, our own split search. Draws resample the same <span class="fig">7,720</span> types, so they are not disjoint. The holdout split could not test the reweighting: its eval sets were <span class="fig">100</span> percent unseen-morpheme words, with raw eval error <span class="fig">0.1257</span>. The paper's seq2seq models and other languages were not run.</p>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <p>An independent validator passed <span class="fig">18</span> of <span class="fig">18</span> checks and rejected <span class="fig">6</span> of <span class="fig">6</span> planted corruptions. A clean rerun matched exactly: mean difference change <span class="fig">0</span>, <span class="fig">1021</span> of <span class="fig">1021</span> draw fields identical. The draws on this page are projected from the validated results file and checked field by field at build time.</p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <p>Paper: <a href="https://aclanthology.org/2024.naacl-long.157">Liu and Dorr, The Effect of Data Partitioning Strategy on Model Generalizability: A Case Study of Morphological Segmentation, NAACL 2024</a>. The Indonesian word list comes from a public canonical-segmentation release that states no license, so this page shows only aggregate scores and no words. Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of The Effect of Data Partitioning Strategy on Model Generalizability (Liu and Dorr, NAACL 2024); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+ "n": 30,
+ "n_dropped": 0,
+ "mean_diff": -0.0042962807230404465,
+ "sd": 0.018502245425793932,
+ "ci95": [
+  -0.011204356970272916,
+  0.002611795524192024
+ ],
+ "margin": 0.02,
+ "verdict": "supported",
+ "mechanism_mean": 0.0745712253578595,
+ "mechanism_pass": true,
+ "secondary_raw_abs_error": {
+  "random": 0.02251832635102794,
+  "adversarial": 0.018790519374354556,
+  "holdout": 0.12566650803741838
+ }
+}

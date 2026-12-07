@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/draw-slip-seed-100.json"
+exit 0
+ACCEPT draw slip seed 100, D -0.0082, data 8e19be648fa6
+
