@@ -1,5 +1,7 @@
 # Data partitioning and eval error in CRF morphological segmentation (Indonesian)
 
+[Study website](https://harsh23kashyap.github.io/morph-split-eval-study/)
+
 An independent study of Liu and Dorr, "The Effect of Data Partitioning Strategy on Model Generalizability: A Case Study of Morphological Segmentation", NAACL 2024 (https://aclanthology.org/2024.naacl-long.157); not affiliated with or endorsed by its authors.
 
 Built by Harsh Kashyap.
