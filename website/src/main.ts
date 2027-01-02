@@ -41,9 +41,9 @@ function slipHtml(d: Draw): string {
   </dl>`;
 }
 
-function drawChart(): void {
-  const host = document.querySelector<HTMLElement>("#chart")!;
-  const w = 640, h = 176, padX = 32, base = 96;
+function differenceStrip(compact: boolean): SVGSVGElement {
+  const w = compact ? 280 : 640;
+  const h = 176, padX = 32, base = 96;
   const lo = Math.min(...draws.map((d) => d.d), summary.ci95[0]);
   const hi = Math.max(...draws.map((d) => d.d), summary.margin);
   const span = hi - lo;
@@ -51,6 +51,7 @@ function drawChart(): void {
   const svg = document.createElementNS(SVG, "svg");
   svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
   svg.setAttribute("role", "img");
+  svg.classList.add(compact ? "compact" : "wide");
   svg.setAttribute("aria-label", `Strip of ${draws.length} paired differences; mean ${f4(summary.mean_diff)}, 95 percent interval ${f4(summary.ci95[0])} to ${f4(summary.ci95[1])}, margin ${summary.margin}`);
   const add = (tag: string, attrs: Record<string, string | number>, text?: string) => {
     const el = document.createElementNS(SVG, tag);
@@ -67,10 +68,10 @@ function drawChart(): void {
   }
   add("line", { x1: x(0), x2: x(0), y1: 16, y2: base, class: "zero" });
   add("line", { x1: x(summary.margin), x2: x(summary.margin), y1: 16, y2: base, class: "margin" });
-  add("text", { x: x(summary.margin) + 4, y: 26, class: "label", "text-anchor": "start" }, `margin ${summary.margin}`);
+  add("text", { x: compact ? w - 8 : x(summary.margin) + 4, y: 26, class: compact ? "label end" : "label" }, `margin ${summary.margin}`);
   add("rect", { x: x(summary.ci95[0]), y: base + 32, width: x(summary.ci95[1]) - x(summary.ci95[0]), height: 4, class: "ci" });
   add("line", { x1: x(summary.mean_diff), x2: x(summary.mean_diff), y1: base + 28, y2: base + 40, class: "mean" });
-  add("text", { x: x(summary.ci95[0]), y: base + 58, class: "label", "text-anchor": "start" }, `mean ${f4(summary.mean_diff)}, 95% interval`);
+  add("text", { x: compact ? w / 2 : x(summary.ci95[0]), y: base + 58, class: "label" }, `mean ${f4(summary.mean_diff)}, 95% interval`);
   draws.forEach((d, i) => {
     const sel = i === selected, cmp = i === compared;
     const top = sel ? 30 : cmp ? 44 : 56;
@@ -83,7 +84,11 @@ function drawChart(): void {
     foot.setAttribute("y1", String(base)); foot.setAttribute("y2", String(base));
     g.append(stem, foot);
   });
-  host.replaceChildren(svg);
+  return svg;
+}
+
+function drawChart(): void {
+  document.querySelector("#chart")!.replaceChildren(differenceStrip(false), differenceStrip(true));
 }
 
 function renderList(): void {
